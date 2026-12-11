@@ -54,25 +54,17 @@ qdrant:
   embedding_size: 1024
 
 # -----------------------------------------------------------------------------
-# Embedding 向量化服务（HuggingFace TEI，容器内 80 -> 宿主机 8081）
-# 对应 compose 中的 embedding 服务（本地离线模型 bge-large-zh-v1.5）
-# -----------------------------------------------------------------------------
-embedding:
-  host: localhost
-  port: 8081
-
-# -----------------------------------------------------------------------------
 # 在线向量模型（阿里云百炼 DashScope，OpenAI 兼容模式）
 # api_key 与 llm.api_key 用的是同一个百炼 API Key
 #   - model_name 可选：qwen3.7-text-embedding（推荐）/ text-embedding-v4
-#   - dimension 必须与 qdrant.embedding_size 一致，改维度需重建 collection
+#   - dimensions 必须与 qdrant.embedding_size 一致，改维度需重建 collection
 #   - batch_size 单次请求最大条数：qwen3.7-text-embedding 上限 20，text-embedding-v4 上限 10
 # -----------------------------------------------------------------------------
-embedding_online:
+embedding:
   api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxx"
   base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
   model_name: qwen3.7-text-embedding
-  dimension: 1024
+  dimensions: 1024
   batch_size: 20
 
 # -----------------------------------------------------------------------------
