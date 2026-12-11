@@ -1,0 +1,95 @@
+# =============================================================================
+# 应用配置文件模板
+# -----------------------------------------------------------------------------
+# 使用方法：
+#   1. 复制本文件为 app_config.yaml（同目录下，app_config.yaml 已被 .gitignore 忽略）
+#        cp conf/app_config.yaml.example conf/app_config.yaml      # Linux / macOS
+#        copy conf\app_config.yaml.example conf\app_config.yaml    # Windows
+#   2. 按本地实际环境修改各项配置（尤其是 llm.api_key）
+#   3. 请勿把填了真实密钥的 app_config.yaml 提交到仓库
+# =============================================================================
+
+logging:
+  file:
+    enable: true                              # 是否输出日志到文件
+    level: INFO                               # 文件日志级别：DEBUG / INFO / WARNING / ERROR
+    path: logs                                # 日志文件目录
+    rotation: "10 MB"                         # 单个日志文件轮转大小
+    retention: "7 days"                       # 日志保留时长
+  console:
+    enable: true                              # 是否输出到控制台
+    level: INFO                               # 控制台日志级别
+
+# -----------------------------------------------------------------------------
+# MySQL：元数据库（对应 compose/mysql/meta.sql）
+# 对应 compose/docker-compose.yaml 中的 mysql 服务
+#   宿主机 3307 -> 容器 3306
+#   MYSQL_USER / MYSQL_PASSWORD 为普通用户（meta.sql、dw.sql 中授权给该用户）
+# -----------------------------------------------------------------------------
+db_meta:
+  host: localhost
+  port: 3307
+  user: mmg
+  password: "123456"
+  database: meta
+
+# -----------------------------------------------------------------------------
+# MySQL：数据仓库库（对应 compose/mysql/dw.sql），与 db_meta 共用同一实例
+# -----------------------------------------------------------------------------
+db_dw:
+  host: localhost
+  port: 3307
+  user: mmg
+  password: "123456"
+  database: dw
+
+# -----------------------------------------------------------------------------
+# Qdrant 向量数据库
+# 对应 compose 中的 qdrant 服务（宿主机 6333 -> 容器 6333，REST 端口）
+# embedding_size 需与 embedding 模型 bge-large-zh-v1.5 的向量维度一致（1024）
+# -----------------------------------------------------------------------------
+qdrant:
+  host: localhost
+  port: 6333
+  embedding_size: 1024
+
+# -----------------------------------------------------------------------------
+# Embedding 向量化服务（HuggingFace TEI，容器内 80 -> 宿主机 8081）
+# 对应 compose 中的 embedding 服务（本地离线模型 bge-large-zh-v1.5）
+# -----------------------------------------------------------------------------
+embedding:
+  host: localhost
+  port: 8081
+
+# -----------------------------------------------------------------------------
+# 在线向量模型（阿里云百炼 DashScope，OpenAI 兼容模式）
+# api_key 与 llm.api_key 用的是同一个百炼 API Key
+#   - model_name 可选：qwen3.7-text-embedding（推荐）/ text-embedding-v4
+#   - dimension 必须与 qdrant.embedding_size 一致，改维度需重建 collection
+#   - batch_size 单次请求最大条数：qwen3.7-text-embedding 上限 20，text-embedding-v4 上限 10
+# -----------------------------------------------------------------------------
+embedding_online:
+  api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model_name: qwen3.7-text-embedding
+  dimension: 1024
+  batch_size: 20
+
+# -----------------------------------------------------------------------------
+# Elasticsearch 全文检索
+# 对应 compose 中的 elasticsearch 服务（宿主机 9200）
+# compose 中设了 xpack.security.enabled: "false"，因此无需用户名密码
+# -----------------------------------------------------------------------------
+es:
+  host: localhost
+  port: 9200
+  index_name: value_info
+
+# -----------------------------------------------------------------------------
+# 大模型服务（DashScope / 阿里云百炼，OpenAI 兼容模式）
+# api_key 必填，格式形如 sk-xxxxxxxxxxxxxxxxxxxxxxxx
+# -----------------------------------------------------------------------------
+llm:
+  model_name: qwen3-max
+  api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1

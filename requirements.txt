@@ -1,0 +1,13 @@
+fastapi[standard]
+sqlalchemy[asyncio]
+asyncmy
+qdrant-client
+elasticsearch[async]>=8,<9
+langchain
+langchain-openai
+langgraph
+jieba
+omegaconf
+pyyaml
+loguru
+cryptography
