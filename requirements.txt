@@ -1,5 +1,5 @@
 fastapi[standard]
-sqlalchemy[asyncio]
+sqlalchemy[asyncio]~=2.0.51
 asyncmy
 qdrant-client
 elasticsearch[async]>=8,<9
@@ -9,6 +9,7 @@ langgraph
 jieba
 omegaconf~=2.4.0
 pyyaml
-loguru
+loguru~=0.8.0
 cryptography
 pydantic~=2.11.3
+dashscope~=2.1.5

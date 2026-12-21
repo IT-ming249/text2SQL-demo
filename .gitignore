@@ -25,7 +25,6 @@ logs/
 
 # ---- 本地数据 / 模型 / 向量库文件 ----
 data/
-models/
 compose/embedding/
 
 # ---- IDE / 编辑器 ----
