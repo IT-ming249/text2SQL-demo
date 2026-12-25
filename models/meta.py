@@ -10,6 +10,8 @@ class TableInfoMySQL(Base):
     id: Mapped[str] = mapped_column(String(64), primary_key=True, comment="表编号")
     name: Mapped[str | None] = mapped_column(String(128), comment="表名称")
     role: Mapped[str | None] = mapped_column(String(32), comment="表类型(fact/dim)")
+    # 事实表 (Fact Table)：记录发生了什么（业务过程）。通常是数值型、可聚合的数据，如订单金额、销量、数量。
+    # 维度表 (Dimension Table)：描述谁、什么、何时、何地（业务环境）。通常是文本型、离散值，用于筛选、分组或注释，如商品名称、用户姓名、日期。
     description: Mapped[str | None] = mapped_column(Text, comment="表描述")
 
 

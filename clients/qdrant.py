@@ -1,5 +1,4 @@
 import asyncio
-import random
 from qdrant_client import AsyncQdrantClient, models
 from conf import QdrantConfig, app_config
 

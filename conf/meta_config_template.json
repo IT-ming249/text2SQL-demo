@@ -1,0 +1,34 @@
+{
+  "tables": [
+    {
+      "name": "<table_name>",
+      "role": "dim | fact",
+      "description": "<table_description>",
+      "columns": [
+        {
+          "name": "<column_name>",
+          "role": "primary_key | foreign_key | dimension | measure",
+          "description": "<column_description>",
+          "alias": [
+            "<alias1>",
+            "<alias2>"
+          ],
+          "sync": "true | false"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "<metric_name>",
+      "description": "<metric_description>",
+      "relevant_columns": [
+        "<table_name.column_name>"
+      ],
+      "alias": [
+        "<alias1>",
+        "<alias2>"
+      ]
+    }
+  ]
+}
